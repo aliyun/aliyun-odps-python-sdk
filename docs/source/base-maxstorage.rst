@@ -22,7 +22,7 @@ MaxStorage 的核心概念包括：
 - **压缩（Compression）**：读路径支持 UNCOMPRESSED（默认）、LZ4 和 ZSTD 压缩算法，写路径通过 Arrow IPC 内置压缩实现，减少网络传输数据量。
 - **路由令牌（Route Token）**：服务端返回的路由标识，用于会话亲和性，确保后续请求路由到同一节点。
 - **Exactly-Once 模式**：写流支持精确一次语义，通过 access_token 和 row_offset 实现幂等写入。
-- **API 版本**：``api_version`` 参数（默认 ``"2"``）选择 URL 路径 ``api/storage/v2`` 或 ``api/storage/v3``，v3 特性通过 ``_supports_v3()`` 门控。
+- **API 版本**：``api_version`` 参数（默认 ``"3"``）选择 URL 路径 ``api/storage/v2`` 或 ``api/storage/v3``。
 
 客户端初始化
 ------------
@@ -42,7 +42,7 @@ MaxStorage 的核心概念包括：
        endpoint="your_endpoint",
    )
 
-   # 创建 MaxStorage 客户端，默认 api_version="2"
+   # 创建 MaxStorage 客户端，默认 api_version="3"
    client = MaxStorageClient(odps)
 
    # 使用 API v3（开启 WriteMode、嵌套 Blob 等高级特性）
@@ -1068,7 +1068,7 @@ writer 在 ``write_batch`` 或 ``rw.write()`` 时自动批量上传每个 BLOB �
 
 当 BLOB 列嵌套在复杂类型（ARRAY、STRUCT、MAP）中时，需要通过
 ``find_all_blob_column_ids()`` 解析出嵌套列的服务端列 ID（dot-path 形式如 ``b.element``）。
-该特性仅支持 API 版本 3 及以上（创建客户端时指定 ``api_version="3"``）。
+该特性要求 API 版本 3 及以上（``api_version`` 默认为 ``"3"``）。
 
 BLOB 列在 Python / Arrow 中的表示取决于所在复杂类型。下表列出常见组合：
 

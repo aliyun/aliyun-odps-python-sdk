@@ -31,6 +31,8 @@ from typing import List, Optional, Union
 
 from ..types import PartitionSpec
 
+DEFAULT_API_VERSION = "3"
+
 # SplitMode is imported lazily to avoid a circular import
 # (models/__init__ -> requests -> options -> models.enums).
 
@@ -142,7 +144,7 @@ class BlobWriteItem:
         mime_type=None,
         custom_file_name=None,
         checksum_type=ChecksumType.NONE,
-        api_version="2",
+        api_version=DEFAULT_API_VERSION,
     ):
         self.data = data
         self.column_id = column_id

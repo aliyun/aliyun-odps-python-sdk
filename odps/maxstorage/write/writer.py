@@ -48,6 +48,7 @@ from ..models.schema import WriteSchema, _contains_blob
 from ..options import (
     AUTO_COMMIT_DEFAULT_STREAM_ID,
     AUTO_COMMIT_SESSION_ID,
+    DEFAULT_API_VERSION,
     BlobWriteItem,
     _normalize_partition_spec,
     _supports_v3,
@@ -155,7 +156,7 @@ class TableArrowWriter:
         Server routing token for session affinity.
     compress_option : odps.tunnel.CompressOption, optional
         Arrow IPC compression for write batches.
-    api_version : str, default "2"
+    api_version : str, default "3"
         Storage API version (``"2"`` or ``"3"``).
 
     Example
@@ -188,7 +189,7 @@ class TableArrowWriter:
         max_pending_buffers: int = 1,
         exactly_once_mode: bool = False,
         compress_option: Optional["CompressOption"] = None,
-        api_version: str = "2",
+        api_version: str = DEFAULT_API_VERSION,
         session: Optional["TableWriteSession"] = None,
     ):
         if pa is None:

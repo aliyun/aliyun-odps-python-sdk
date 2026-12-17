@@ -407,6 +407,7 @@ def get_arg_parser():
 
 
 def main(args_loader=None):
+    configure_no_user_site()
     try:
         import faulthandler
 

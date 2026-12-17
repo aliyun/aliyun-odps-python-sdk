@@ -34,7 +34,7 @@ from ..errors import MaxStorageError
 from ..io.compress import CompressionCodec
 from ..models.enums import Status
 from ..models.responses import WriteBlobResponse
-from ..options import BlobWriteItem
+from ..options import DEFAULT_API_VERSION, BlobWriteItem
 from ..stub import _parse_json_response, _update_request_id
 
 _CODEC_TO_TUNNEL = {
@@ -70,7 +70,7 @@ class BlobStreamWriter(IOBase):
         self,
         upload: Callable,
         compress_option: Optional[CompressOption] = None,
-        api_version: str = "2",
+        api_version: str = DEFAULT_API_VERSION,
     ):
         self._compress_option = compress_option
         self._req_io = RequestsIO(upload, chunk_size=256 * 1024)
@@ -149,7 +149,7 @@ def stream_blob_batch(
     items: List[BlobWriteItem],
     upload: Callable,
     compress_option: Optional[CompressOption] = None,
-    api_version: str = "2",
+    api_version: str = DEFAULT_API_VERSION,
 ) -> WriteBlobResponse:
     """Stream a batch of :class:`BlobWriteItem` items to the server.
 

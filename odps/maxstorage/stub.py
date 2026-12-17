@@ -52,7 +52,7 @@ from .models.responses import (
     WriteStreamResponse,
 )
 from .models.schema import WriteSchema
-from .options import _supports_v3
+from .options import DEFAULT_API_VERSION, _supports_v3
 
 logger = logging.getLogger(__name__)
 
@@ -89,7 +89,7 @@ class StorageStub:
     delegates to ``self._rest`` (a :class:`odps.rest.RestClient`).
     """
 
-    def __init__(self, rest, api_version="2"):
+    def __init__(self, rest, api_version=DEFAULT_API_VERSION):
         self._rest = rest
         self._api_version = str(api_version)
         self._retry_handler = TunnelRetryHandler(

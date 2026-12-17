@@ -14,6 +14,8 @@
 # limitations under the License.
 
 import os
+import site
+import sys
 
 from .utils import suspend_option_errors
 
@@ -46,6 +48,41 @@ SKYNET_SETTING_EXCLUDE.update(
 
 def is_internal():
     return os.environ.get(IS_EXT, "false") == "false"
+
+
+def configure_no_user_site():
+    """Block user site-packages for wrapper processes."""
+    os.environ["PYTHONNOUSERSITE"] = "1"
+
+    # The env var only affects child interpreters.
+    site.ENABLE_USER_SITE = False
+    user_site = os.path.normcase(os.path.abspath(site.getusersitepackages()))
+    sys.path[:] = [
+        path
+        for path in sys.path
+        if not path or os.path.normcase(os.path.abspath(path)) != user_site
+    ]
+    return True
+
+
+def configure_user_base(pkg_dir=None):
+    """Redirect ``pip install --user`` to the task work directory."""
+    os.environ.pop("PYTHONNOUSERSITE", None)
+    pkg_dir = pkg_dir or os.getenv("TASK_EXEC_PATH")
+    if not pkg_dir:
+        return None
+    user_base = os.path.join(pkg_dir.rstrip(os.path.sep), "pip-user-root")
+    os.environ["PYTHONUSERBASE"] = user_base
+    # Do not leave pip caches outside the task work directory.
+    os.environ["PIP_NO_CACHE_DIR"] = "1"
+
+    # site state is fixed at startup; refresh it for this process.
+    site.USER_BASE, site.USER_SITE, site.ENABLE_USER_SITE = user_base, None, True
+    user_site = site.getusersitepackages()
+    site.USER_SITE = user_site
+    os.makedirs(user_site, exist_ok=True)
+    site.addsitedir(user_site)
+    return user_base
 
 
 def is_production():

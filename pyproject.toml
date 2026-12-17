@@ -55,7 +55,6 @@ maxcompute = "odps.superset_odps:ODPSEngineSpec"
 [project.scripts]
 pyou = "odps_scripts.pyou:main"
 pyodps-pack = "odps_scripts.pyodps_pack:main"
-pyodpswrapper = "odps_scripts.pyodpswrapper.__main__:main"
 
 [build-system]
 requires = [
