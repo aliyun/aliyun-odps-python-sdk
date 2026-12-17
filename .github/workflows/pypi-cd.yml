@@ -42,6 +42,18 @@ jobs:
         shell: bash
         run: python setup.py build_js
 
+      # Install pipx<1.19.3 due to pypa/pipx#2714
+      - name: Install an appropriate pipx version
+        shell: bash
+        run: |
+          pip install 'pipx<1.19.3'
+          for ver in $(ls $RUNNER_TOOL_CACHE/Python/); do
+            CACHED_PYTHON="$RUNNER_TOOL_CACHE/Python/$ver/$(node -p process.arch)/bin/python"
+            if [[ -f "$CACHED_PYTHON" ]]; then
+              "$CACHED_PYTHON" -m pip install 'pipx<1.19.3'
+            fi
+          done
+
       - name: "Build wheels (Python >= 3.7, <3.13)"
         uses: pypa/cibuildwheel@v2.16.5
         env:
