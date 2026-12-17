@@ -877,7 +877,7 @@ class Table(XMLLazyLoad):
 
         schema_name = self._get_schema_name()
         if schema_name is not None:
-            params["schema_name"] = schema_name
+            params["curr_schema"] = schema_name
 
         resp = self._client.get(
             self.resource(), action="data", params=params, stream=True, timeout=timeout

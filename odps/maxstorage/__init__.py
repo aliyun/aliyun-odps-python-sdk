@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""odps.maxstorage — PyODPS Storage API v2 module.
+"""odps.maxstorage — PyODPS MaxStorage module.
 
 High-throughput Arrow-based table/instance read sessions, table write sessions
 (batch / streaming), table preview, and blob download/upload — all built on

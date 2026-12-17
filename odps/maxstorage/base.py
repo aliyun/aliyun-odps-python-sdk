@@ -37,7 +37,7 @@ from .models.requests import (
     CreateTableReadSessionRequest,
     TablePreviewRequest,
 )
-from .options import BatchCompatibleOptions, _supports_v3
+from .options import DEFAULT_API_VERSION, BatchCompatibleOptions, _supports_v3
 from .read.instance_session import InstanceReadSession
 from .read.reader import ArrowReader
 from .read.table_session import TableReadSession
@@ -53,8 +53,6 @@ if TYPE_CHECKING:
     from .options import IncrementalReadOptions, SplitOptions
 
 logger = logging.getLogger(__name__)
-
-DEFAULT_API_VERSION = "2"
 
 
 def _verify_descriptor_args(table, descriptor, session_id=None):
@@ -105,7 +103,7 @@ class MaxStorageClient:
         Custom user agent string.
     rest_client : RestClient, optional
         Pre-configured RestClient (bypasses endpoint discovery).
-    api_version : str, default "2"
+    api_version : str, default "3"
         API version: ``"2"`` → ``api/storage/v2``, ``"3"`` → ``api/storage/v3``.
     """
 

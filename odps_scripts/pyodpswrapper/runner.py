@@ -450,14 +450,12 @@ def run_code(odps, args, uid=None, conn=None):
     if conn:
         conn.recv()  # block until the signal to run received
 
-    # replace sensitive environs
+    # Remove sensitive environs in place so subprocesses inherit the result.
     # Note: os.environ modification is process-wide state. This is intentional
     # as we're sanitizing the environment for the current process.
-    tailored_env = os.environ.copy()
-    tailored_env.pop(ACCESS_KEY_ENV, None)
-    tailored_env.pop(ACCESS_KEY_ENCRYPT, None)
-    tailored_env.pop(PICKLE_ACCOUNT, None)
-    os.environ = tailored_env
+    for key in (ACCESS_KEY_ENV, ACCESS_KEY_ENCRYPT, PICKLE_ACCOUNT):
+        os.environ.pop(key, None)
+    configure_user_base()
 
     class Empty:
         pass

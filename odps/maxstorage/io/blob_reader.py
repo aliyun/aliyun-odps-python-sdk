@@ -25,7 +25,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 from ..errors import MaxStorageError
-from ..options import _str_version_ge
+from ..options import DEFAULT_API_VERSION, _str_version_ge
 from .crc import CrcStrippedInputStream, read_exact, read_le_long
 
 _RAW_READ_BLOCK = 1024 * 64
@@ -78,7 +78,7 @@ class BlobDataIterator:
     def __init__(
         self,
         raw_stream,
-        api_version: str = "2",
+        api_version: str = DEFAULT_API_VERSION,
         expected_count: Optional[int] = None,
         crc_strip: bool = True,
     ):

@@ -44,7 +44,12 @@ from ..models.requests import (
     CreateWriteStreamRequest,
 )
 from ..models.responses import BatchCompatibleSessionResponse
-from ..options import AUTO_COMMIT_SESSION_ID, BatchCompatibleOptions, _supports_v3
+from ..options import (
+    AUTO_COMMIT_SESSION_ID,
+    DEFAULT_API_VERSION,
+    BatchCompatibleOptions,
+    _supports_v3,
+)
 from .block_writer import BlockWriteResult, TableBlockWriter
 from .writer import TableArrowBlobUploadWriter, TableArrowWriter
 
@@ -74,7 +79,7 @@ class TableWriteSession:
         Partition to write, e.g. ``"pt=20230101"``.
     write_mode : WriteMode, default WriteMode.BATCH
         Batch or streaming write mode.
-    api_version : str, default "2"
+    api_version : str, default "3"
         Storage API version (``"2"`` or ``"3"``).
 
     Example
@@ -104,7 +109,7 @@ class TableWriteSession:
         enable_schema_evolution: bool = False,
         required_data_format: Optional["DataFormat"] = None,
         batch_compatible_options: Optional[BatchCompatibleOptions] = None,
-        api_version: str = "2",
+        api_version: str = DEFAULT_API_VERSION,
         _batch_compatible_response: Optional["BatchCompatibleSessionResponse"] = None,
     ):
         self._stub = stub

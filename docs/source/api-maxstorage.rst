@@ -8,6 +8,7 @@ Client
 
 .. autoclass:: odps.maxstorage.MaxStorageClient
     :members:
+    :exclude-members: storage_rest, stub
 
 Read Sessions
 -------------
@@ -81,6 +82,7 @@ Blob I/O
 
 .. autoclass:: odps.maxstorage.BlobDataIterator
     :members:
+    :exclude-members: read_data, skip_remaining_data_and_footer
 
 .. autoclass:: odps.maxstorage.BlobStreamReader
     :members:

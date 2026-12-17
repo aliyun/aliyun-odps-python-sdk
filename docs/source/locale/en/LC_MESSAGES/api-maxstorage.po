@@ -277,14 +277,6 @@ msgstr ""
 msgid "Maximum rows to preview."
 msgstr ""
 
-#: odps.maxstorage.MaxStorageClient.storage_rest:1 of
-msgid "The dedicated RestClient tagged ``MAXSTORAGE``."
-msgstr ""
-
-#: odps.maxstorage.MaxStorageClient.stub:1 of
-msgid "The :class:`StorageStub` for RPC operations."
-msgstr ""
-
 #: ../../source/api-maxstorage.rst:13
 msgid "Read Sessions"
 msgstr ""
@@ -1228,15 +1220,6 @@ msgstr ""
 
 #: odps.maxstorage.io.blob_reader.BlobDataIterator:1 of
 msgid "Iterator yielding :class:`BlobRecord` per blob."
-msgstr ""
-
-#: odps.maxstorage.io.blob_reader.BlobDataIterator.read_data:1 of
-msgid "Read up to *size* bytes of the current blob's data (for BlobStreamReader)."
-msgstr ""
-
-#: odps.maxstorage.io.blob_reader.BlobDataIterator.skip_remaining_data_and_footer:1
-#: of
-msgid "Skip *remaining_bytes* of unread data and the trailing footer."
 msgstr ""
 
 #: odps.maxstorage.io.blob_reader.BlobStreamReader:1 of
