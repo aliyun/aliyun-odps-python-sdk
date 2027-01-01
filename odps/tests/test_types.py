@@ -658,6 +658,24 @@ def test_validate_decimal():
         options.tunnel.no_decimal_check = False
 
 
+@py_and_c_deco
+def test_decimal_zero_scale_overflow():
+    decimal_type = odps_types.Decimal(3, 0)
+    schema = TableSchema.from_lists(["amount"], ["decimal(3,0)"])
+    schema.build_snapshot()
+    record = Record(schema=schema)
+
+    for value in ("0", "999", "-999", "999.49"):
+        decimal_type.validate_value(_decimal.Decimal(value))
+        record[0] = value
+
+    for value in ("1000", "-1000", "999.5", "-999.5"):
+        with pytest.raises(ValueError, match="max integer digit number is 3"):
+            decimal_type.validate_value(_decimal.Decimal(value))
+        with pytest.raises(ValueError, match="max integer digit number is 3"):
+            record[0] = value
+
+
 @pandas_case
 def test_validate_timestamp():
     with pytest.raises(ValueError):
