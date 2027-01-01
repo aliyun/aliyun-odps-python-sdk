@@ -1529,10 +1529,9 @@ class Decimal(CompositeDataType):
         scaled_val = val.quantize(
             self._scale_decimal, decimal.ROUND_HALF_UP, self._decimal_ctx
         )
-        if scaled_val < 0:
-            scaled_val = -scaled_val
-        int_len = len(str(scaled_val).lstrip("0")) - 1
-        if int_len > precision:
+        # Quantization fixes the scale. Count coefficient digits even when
+        # the rendered value has no decimal point or uses exponent notation.
+        if len(scaled_val.as_tuple().digits) > precision:
             raise ValueError(
                 f"decimal value {val} overflow, max integer digit number is {precision - scale}."
             )
