@@ -429,17 +429,13 @@ class MillisecondsConverter:
             dt = self._localize(dt)
 
         if dt.tzinfo is not None:
-            mills = int(
-                (
-                    calendar.timegm(dt.astimezone(compat.utc).timetuple())
-                    + dt.microsecond / 1000000.0
-                )
-                * 1000
-            )
+            dt = dt.astimezone(compat.utc)
+            seconds = calendar.timegm(dt.timetuple())
         else:
-            mills = int(
-                (self._mktime(dt.timetuple()) + dt.microsecond / 1000000.0) * 1000
-            )
+            seconds = int(self._mktime(dt.timetuple()))
+
+        # Keep the fractional part out of floating-point epoch seconds.
+        mills = seconds * 1000 + dt.microsecond // 1000
 
         if not self._allow_antique and mills < _antique_mills:
             raise DatetimeOverflowError(_antique_errmsg)

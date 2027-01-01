@@ -264,6 +264,22 @@ except ImportError:
 _force_py_args = [False, True] if CMillisecondsConverter else [True]
 
 
+@pytest.mark.parametrize("force_py", _force_py_args)
+@pytest.mark.parametrize(
+    "value,expected",
+    [
+        (datetime.datetime(2004, 6, 1, 9, 30, 0, 1000), 1086082200001),
+        (datetime.datetime(1969, 12, 31, 23, 59, 59, 999999), -1),
+    ],
+)
+def test_to_milliseconds_precision(force_py, value, expected):
+    assert utils.to_milliseconds(value, local_tz=False, force_py=force_py) == expected
+
+    offset = datetime.timezone(datetime.timedelta(hours=8))
+    aware = value.replace(tzinfo=datetime.timezone.utc).astimezone(offset)
+    assert utils.to_milliseconds(aware, force_py=force_py) == expected
+
+
 @pytest.mark.parametrize(
     "force_py,zone_func",
     list(itertools.product(_force_py_args, _zone_funcs)),
